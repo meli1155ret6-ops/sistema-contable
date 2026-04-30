@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dashboard - Sistema Contable</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dashboard-body">
+
+  <main class="dashboard-wrapper">
+
+    <!-- Encabezado -->
+    <header class="dashboard-header">
+      <div class="dashboard-user-info">
+        <img src="images/logotipo.jpeg" alt="Logo Sistema Contable" class="dashboard-logo" />
+
+        <div>
+          <h1>Sistema Contable</h1>
+          <p id="bienvenida">Bienvenido/a</p>
+        </div>
+      </div>
+
+      <button class="btn-logout" onclick="cerrarSesion()">
+        Cerrar sesión
+      </button>
+    </header>
+
+    <!-- Tarjetas resumen -->
+    <section class="summary-grid">
+
+      <article class="summary-card">
+        <div class="summary-icon">💰</div>
+        <div>
+          <h3>Ventas de hoy</h3>
+          <p>$0</p>
+          <span>Sin ventas registradas</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon">📦</div>
+        <div>
+          <h3>Inventario</h3>
+          <p>0</p>
+          <span>Productos registrados</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon">👥</div>
+        <div>
+          <h3>Clientes</h3>
+          <p>0</p>
+          <span>Clientes registrados</span>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon">📊</div>
+        <div>
+          <h3>Finanzas</h3>
+          <p>$0</p>
+          <span>Ganancia estimada</span>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Módulos principales -->
+    <section class="modules-section">
+      <div class="section-title">
+        <h2>Módulos principales</h2>
+        <p>Selecciona una opción para administrar el sistema</p>
+      </div>
+
+      <div class="modules-grid">
+
+        <article class="module-card" onclick="abrirModulo('ventas')">
+          <div class="module-icon">🧾</div>
+          <h3>Ventas</h3>
+          <p>Registra ventas, consulta historial y controla ingresos diarios.</p>
+          <button>Entrar</button>
+        </article>
+
+        <article class="module-card" onclick="abrirModulo('inventario')">
+          <div class="module-icon">🌱</div>
+          <h3>Inventario</h3>
+          <p>Administra productos, stock, categorías y alertas de mínimos.</p>
+          <button>Entrar</button>
+        </article>
+
+        <article class="module-card" onclick="abrirModulo('clientes')">
+          <div class="module-icon">👤</div>
+          <h3>Clientes</h3>
+          <p>Gestiona datos de clientes e historial de compras.</p>
+          <button>Entrar</button>
+        </article>
+
+        <article class="module-card" onclick="abrirModulo('finanzas')">
+          <div class="module-icon">📈</div>
+          <h3>Finanzas</h3>
+          <p>Consulta ingresos, egresos, ganancias y reportes financieros.</p>
+          <button>Entrar</button>
+        </article>
+
+      </div>
+    </section>
+
+
+  </main>
+
+  <script>
+    const usuarioGuardado = localStorage.getItem("usuario");
+
+    if (!usuarioGuardado) {
+      window.location.href = "index.html";
+    } else {
+      const usuario = JSON.parse(usuarioGuardado);
+
+      document.getElementById("bienvenida").textContent =
+        "Bienvenido/a, " + " | Rol: " + usuario.rol;
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem("usuario");
+      window.location.href = "index.html";
+    }
+
+    function abrirModulo(modulo) {
+  if (modulo === "inventario") {
+    window.location.href = "inventario.html";
+    return;
+  }
+
+  if (modulo === "ventas") {
+    alert("Módulo de ventas en construcción.");
+    return;
+  }
+
+  if (modulo === "clientes") {
+    alert("Módulo de clientes en construcción.");
+    return;
+  }
+
+  if (modulo === "finanzas") {
+    alert("Módulo de finanzas en construcción.");
+    return;
+  }
+
+  alert("Módulo no encontrado.");
+}
+  </script>
+
+</body>
+</html>
