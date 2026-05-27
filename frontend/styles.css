@@ -954,3 +954,247 @@ body {
     padding: 14px;
   }
 }
+
+/* =========================================================
+   MOSTRAR / OCULTAR LISTADO DE STOCK
+========================================================= */
+
+.stock-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.btn-toggle-stock {
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  border-radius: 12px;
+  background: #e8f3ec;
+  color: #176233;
+  padding: 12px 16px;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-toggle-stock:hover {
+  background: #d5eadc;
+  transform: translateY(-1px);
+}
+
+.stock-content {
+  display: block;
+  margin-top: 18px;
+}
+
+.stock-content-hidden {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .stock-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn-toggle-stock {
+    flex: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .stock-header {
+    flex-direction: column;
+  }
+
+  .stock-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .stock-counter {
+    width: 100%;
+  }
+}
+
+/* =========================================================
+   NUEVA ORGANIZACIÓN INVENTARIO
+   Registro oculto + stock siempre visible
+========================================================= */
+
+.inventory-wrapper {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px;
+  display: block;
+}
+
+.inventory-toolbar {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.inventory-toolbar h2 {
+  color: #0f5a2b;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.inventory-toolbar p {
+  color: #66736b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.btn-open-register {
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #2e7d32, #388e3c);
+  color: #ffffff;
+  padding: 14px 20px;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-open-register:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(46, 125, 50, 0.28);
+}
+
+.registro-producto-panel {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.registro-oculto {
+  display: none !important;
+}
+
+.registro-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.registro-grid-horizontal {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.registro-grid-horizontal .form-group {
+  margin-bottom: 0;
+}
+
+.form-group-wide {
+  grid-column: span 2;
+}
+
+.registro-actions {
+  display: flex;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.registro-actions .btn-save,
+.registro-actions .btn-clear {
+  width: auto;
+  min-width: 220px;
+  margin-top: 0;
+}
+
+.stock-principal {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.stock-filters-horizontal {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.5fr) 190px 190px auto auto;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.stock-table-horizontal {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.stock-table-horizontal .inventory-table {
+  min-width: 1100px;
+}
+
+/* Anula la vieja distribución en dos columnas */
+.inventory-grid-layout {
+  display: block !important;
+}
+
+.inventory-form-card {
+  width: 100%;
+}
+
+.inventory-stock-card {
+  width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .registro-grid-horizontal {
+    grid-template-columns: repeat(3, minmax(180px, 1fr));
+  }
+
+  .stock-filters-horizontal {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .inventory-toolbar,
+  .registro-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .registro-grid-horizontal {
+    grid-template-columns: repeat(2, minmax(160px, 1fr));
+  }
+
+  .form-group-wide {
+    grid-column: span 2;
+  }
+
+  .registro-actions {
+    flex-direction: column;
+  }
+
+  .registro-actions .btn-save,
+  .registro-actions .btn-clear {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .registro-grid-horizontal,
+  .stock-filters-horizontal {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group-wide {
+    grid-column: span 1;
+  }
+}

@@ -12,7 +12,6 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-
 // ================================
 // INICIALIZAR FIREBASE
 // ================================
@@ -58,6 +57,9 @@ const resumenStockBajo = document.getElementById("resumenStockBajo");
 const resumenAgotados = document.getElementById("resumenAgotados");
 const resumenValorInventario = document.getElementById("resumenValorInventario");
 
+const panelRegistro = document.getElementById("registroProductoPanel");
+const btnMostrarRegistro = document.getElementById("btnMostrarRegistro");
+
 // ================================
 // VARIABLES GENERALES
 // ================================
@@ -86,32 +88,60 @@ document.addEventListener("DOMContentLoaded", async () => {
 });
 
 // ================================
-// VISTA PREVIA DE IMAGEN
+// MOSTRAR / OCULTAR REGISTRO DE PRODUCTO
 // ================================
 
-imagenInput.addEventListener("change", function () {
-  const archivo = this.files[0];
-
-  if (!archivo) {
-    archivoImagenSeleccionado = null;
-    previewImagen.src = "";
-    previewImagen.classList.add("hidden");
-    previewTexto.textContent = "No se ha seleccionado imagen.";
+window.alternarRegistroProducto = function () {
+  if (!panelRegistro || !btnMostrarRegistro) {
+    console.error("No se encontró el panel de registro o el botón de registro.");
     return;
   }
 
-  archivoImagenSeleccionado = archivo;
+  const estaOculto = panelRegistro.classList.contains("registro-oculto");
 
-  const lector = new FileReader();
+  if (estaOculto) {
+    panelRegistro.classList.remove("registro-oculto");
+    btnMostrarRegistro.textContent = "Ocultar registro";
 
-  lector.onload = function (event) {
-    previewImagen.src = event.target.result;
-    previewImagen.classList.remove("hidden");
-    previewTexto.textContent = "Imagen seleccionada correctamente.";
-  };
+    panelRegistro.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  } else {
+    panelRegistro.classList.add("registro-oculto");
+    btnMostrarRegistro.textContent = "+ Registrar producto";
+  }
+};
 
-  lector.readAsDataURL(archivo);
-});
+// ================================
+// VISTA PREVIA DE IMAGEN
+// ================================
+
+if (imagenInput) {
+  imagenInput.addEventListener("change", function () {
+    const archivo = this.files[0];
+
+    if (!archivo) {
+      archivoImagenSeleccionado = null;
+      previewImagen.src = "";
+      previewImagen.classList.add("hidden");
+      previewTexto.textContent = "No se ha seleccionado imagen.";
+      return;
+    }
+
+    archivoImagenSeleccionado = archivo;
+
+    const lector = new FileReader();
+
+    lector.onload = function (event) {
+      previewImagen.src = event.target.result;
+      previewImagen.classList.remove("hidden");
+      previewTexto.textContent = "Imagen seleccionada correctamente.";
+    };
+
+    lector.readAsDataURL(archivo);
+  });
+}
 
 // ================================
 // GUARDAR O ACTUALIZAR PRODUCTO
@@ -217,13 +247,19 @@ productoForm.addEventListener("submit", async function (event) {
     }
 
     limpiarFormulario();
+
+    if (panelRegistro && btnMostrarRegistro) {
+      panelRegistro.classList.add("registro-oculto");
+      btnMostrarRegistro.textContent = "+ Registrar producto";
+    }
+
     await cargarProductosDesdeFirebase();
 
   } catch (error) {
     console.error("Error guardando producto:", error);
 
     mostrarMensaje(
-      "Error al guardar el producto. Revisa Firebase, Cloudinary o la consola.",
+      "Error al guardar el producto. Revisa Firebase, Cloudinary o la consola del navegador.",
       "error"
     );
   }
@@ -264,8 +300,6 @@ async function subirImagenACloudinary(archivo) {
 
 async function cargarProductosDesdeFirebase() {
   try {
-    console.log("Cargando productos desde Firebase...");
-
     tablaProductos.innerHTML = `
       <tr>
         <td colspan="9" class="empty-table">
@@ -292,27 +326,20 @@ async function cargarProductosDesdeFirebase() {
       return fechaB - fechaA;
     });
 
-    console.log("Productos cargados:", productos);
-
     renderizarProductos(productos);
     verificarStockBajo();
     actualizarResumenInventario();
 
   } catch (error) {
-    console.error("Error real cargando productos:", error);
+    console.error("Error cargando productos desde Firebase:", error);
 
     tablaProductos.innerHTML = `
       <tr>
         <td colspan="9" class="empty-table">
-          Error al cargar productos desde Firebase. Revisa la consola del navegador.
+          Error al cargar productos. Revisa Firebase o la consola del navegador.
         </td>
       </tr>
     `;
-
-    mostrarMensaje(
-      "Error al cargar productos desde Firebase. Abre la consola con F12 para ver el detalle.",
-      "error"
-    );
   }
 }
 
@@ -363,7 +390,7 @@ function renderizarProductos(lista) {
       <td>
         ${
           producto.imagenUrl
-            ? `<img src="${producto.imagenUrl}" class="product-thumb" alt="${escaparHTML(producto.nombre)}" />`
+            ? `<img src="${producto.imagenUrl}" class="product-thumb" alt="${escaparHTML(producto.nombre || "")}" />`
             : `<div class="no-image">Sin imagen</div>`
         }
       </td>
@@ -605,10 +632,15 @@ window.editarProducto = function (id) {
     previewTexto.textContent = "No se ha seleccionado imagen.";
   }
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  if (panelRegistro && btnMostrarRegistro) {
+    panelRegistro.classList.remove("registro-oculto");
+    btnMostrarRegistro.textContent = "Ocultar registro";
+
+    panelRegistro.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 
   mostrarMensaje("Edita los datos y guarda los cambios.", "success");
 };
@@ -755,23 +787,3 @@ function escaparHTML(texto) {
   div.textContent = texto;
   return div.innerHTML;
 }
-
-// ================================
-// NAVEGACIÓN
-// ================================
-
-window.volverDashboard = function () {
-  window.location.href = "dashboard.html";
-};
-
-window.cerrarSesion = function () {
-  const confirmar = confirm("¿Seguro que deseas cerrar sesión?");
-
-  if (!confirmar) {
-    return;
-  }
-
-  localStorage.removeItem("usuario");
-  window.location.href = "index.html";
-};
-

@@ -7,9 +7,3 @@ export const firebaseConfig = {
   messagingSenderId: "214185675686",
   appId: "1:214185675686:web:90d1457b284542a357dd67"
 };
-
-// Configuración de Cloudinary
-export const cloudinaryConfig = {
-  cloudName: "dxvwyqp4p",
-  uploadPreset: "SISTEMA_CONTABLE"
-};

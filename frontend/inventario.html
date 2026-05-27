@@ -13,9 +13,7 @@
 
   <main class="inventory-wrapper">
 
-    <!-- ============================= -->
     <!-- ENCABEZADO -->
-    <!-- ============================= -->
     <header class="inventory-header">
       <div class="inventory-title-box">
         <img
@@ -41,14 +39,10 @@
       </div>
     </header>
 
-    <!-- ============================= -->
-    <!-- ALERTA DE STOCK -->
-    <!-- ============================= -->
+    <!-- ALERTA -->
     <section id="alertaStock" class="inventory-alert hidden"></section>
 
-    <!-- ============================= -->
-    <!-- RESUMEN RÁPIDO -->
-    <!-- ============================= -->
+    <!-- RESUMEN -->
     <section class="inventory-summary">
       <article class="summary-card">
         <span id="resumenTotalProductos">0</span>
@@ -71,34 +65,53 @@
       </article>
     </section>
 
-    <!-- ============================= -->
-    <!-- CONTENIDO PRINCIPAL -->
-    <!-- ============================= -->
-    <section class="inventory-grid-layout">
+    <!-- BOTÓN PARA MOSTRAR FORMULARIO -->
+    <section class="inventory-toolbar">
+      <div>
+        <h2>Gestión de inventario</h2>
+        <p>Registra productos nuevos y consulta el stock actual de la tienda.</p>
+      </div>
 
-      <!-- ============================= -->
-      <!-- FORMULARIO DE PRODUCTO -->
-      <!-- ============================= -->
-      <section class="inventory-form-card">
-        <h2 id="tituloFormulario">Registrar producto</h2>
+      <button
+        type="button"
+        class="btn-open-register"
+        id="btnMostrarRegistro"
+        onclick="alternarRegistroProducto()"
+      >
+        + Registrar producto
+      </button>
+    </section>
 
-        <p class="section-description">
-          Agrega productos al inventario. La imagen se guardará en Cloudinary y los datos en Firebase.
-        </p>
-
-        <!-- Escáner -->
-        <div class="scanner-box">
-          <div>
-            <h3>Escaneo de producto</h3>
-            <p>Usa una pistola láser o escribe el código manualmente.</p>
-          </div>
-
-          <button type="button" class="btn-scan" onclick="activarEscaner()">
-            Escanear código
-          </button>
+    <!-- SECCIÓN REGISTRO DE PRODUCTO - OCULTA AL INICIO -->
+    <section id="registroProductoPanel" class="inventory-form-card registro-producto-panel registro-oculto">
+      <div class="registro-header">
+        <div>
+          <h2 id="tituloFormulario">Registrar producto</h2>
+          <p class="section-description">
+            Agrega productos al inventario. La imagen se guardará en Cloudinary y los datos en Firebase.
+          </p>
         </div>
 
-        <form id="productoForm">
+        <button type="button" class="btn-clear-small" onclick="alternarRegistroProducto()">
+          Ocultar registro
+        </button>
+      </div>
+
+      <!-- Escáner -->
+      <div class="scanner-box">
+        <div>
+          <h3>Escaneo de producto</h3>
+          <p>Usa una pistola láser o escribe el código manualmente.</p>
+        </div>
+
+        <button type="button" class="btn-scan" onclick="activarEscaner()">
+          Escanear código
+        </button>
+      </div>
+
+      <form id="productoForm">
+
+        <div class="registro-grid-horizontal">
 
           <div class="form-group">
             <label for="codigo">Código de barras / código interno</label>
@@ -137,52 +150,48 @@
             </select>
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="cantidad">Cantidad disponible</label>
-              <input
-                type="number"
-                id="cantidad"
-                placeholder="Ejemplo: 10"
-                min="0"
-                required
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="stockMinimo">Stock mínimo</label>
-              <input
-                type="number"
-                id="stockMinimo"
-                placeholder="Ejemplo: 5"
-                min="0"
-                required
-              />
-            </div>
+          <div class="form-group">
+            <label for="cantidad">Cantidad disponible</label>
+            <input
+              type="number"
+              id="cantidad"
+              placeholder="Ejemplo: 10"
+              min="0"
+              required
+            />
           </div>
 
-          <div class="form-row">
-            <div class="form-group">
-              <label for="precioCompra">Precio de compra</label>
-              <input
-                type="number"
-                id="precioCompra"
-                placeholder="Ejemplo: 10000"
-                min="0"
-                required
-              />
-            </div>
+          <div class="form-group">
+            <label for="stockMinimo">Stock mínimo</label>
+            <input
+              type="number"
+              id="stockMinimo"
+              placeholder="Ejemplo: 5"
+              min="0"
+              required
+            />
+          </div>
 
-            <div class="form-group">
-              <label for="precioVenta">Precio de venta</label>
-              <input
-                type="number"
-                id="precioVenta"
-                placeholder="Ejemplo: 15000"
-                min="0"
-                required
-              />
-            </div>
+          <div class="form-group">
+            <label for="precioCompra">Precio de compra</label>
+            <input
+              type="number"
+              id="precioCompra"
+              placeholder="Ejemplo: 10000"
+              min="0"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="precioVenta">Precio de venta</label>
+            <input
+              type="number"
+              id="precioVenta"
+              placeholder="Ejemplo: 15000"
+              min="0"
+              required
+            />
           </div>
 
           <div class="form-group">
@@ -202,7 +211,7 @@
             </select>
           </div>
 
-          <div class="form-group">
+          <div class="form-group form-group-wide">
             <label for="descripcion">Descripción</label>
             <textarea
               id="descripcion"
@@ -231,6 +240,9 @@
             <p id="previewTexto">No se ha seleccionado imagen.</p>
           </div>
 
+        </div>
+
+        <div class="registro-actions">
           <button type="submit" class="btn-save" id="btnGuardarProducto">
             Guardar producto
           </button>
@@ -238,89 +250,86 @@
           <button type="button" class="btn-clear" onclick="limpiarFormulario()">
             Limpiar formulario
           </button>
-
-          <p id="mensajeInventario" class="mensaje"></p>
-
-        </form>
-      </section>
-
-      <!-- ============================= -->
-      <!-- STOCK DE PRODUCTOS -->
-      <!-- ============================= -->
-      <section class="inventory-stock-card">
-
-        <div class="stock-header">
-          <div>
-            <h2>Stock de productos</h2>
-            <p class="section-description">
-              Consulta, filtra, edita y desactiva productos registrados.
-            </p>
-          </div>
-
-          <div class="stock-counter">
-            <span id="contadorProductos">0</span>
-            <small>productos</small>
-          </div>
         </div>
 
-        <!-- Filtros -->
-        <div class="filters-box">
-          <input
-            type="text"
-            id="filtroTexto"
-            placeholder="Buscar por nombre, código, categoría, proveedor o descripción..."
-          />
+        <p id="mensajeInventario" class="mensaje"></p>
 
-          <select id="filtroStock">
-            <option value="todos">Todos los stocks</option>
-            <option value="bajo">Stock bajo</option>
-            <option value="disponible">Disponibles</option>
-            <option value="agotado">Agotados</option>
-          </select>
+      </form>
+    </section>
 
-          <select id="filtroEstado">
-            <option value="todos">Todos los estados</option>
-            <option value="activo">Activos</option>
-            <option value="inactivo">Inactivos</option>
-          </select>
+    <!-- SECCIÓN STOCK - SIEMPRE VISIBLE -->
+    <section class="inventory-stock-card stock-principal">
 
-          <button type="button" class="btn-secondary" onclick="aplicarFiltros()">
-            Filtrar
-          </button>
-
-          <button type="button" class="btn-clear-small" onclick="limpiarFiltros()">
-            Limpiar
-          </button>
+      <div class="stock-header">
+        <div>
+          <h2>Stock de productos</h2>
+          <p class="section-description">
+            Consulta, filtra, edita y desactiva productos registrados.
+          </p>
         </div>
 
-        <!-- Tabla -->
-        <div class="table-container">
-          <table class="inventory-table">
-            <thead>
-              <tr>
-                <th>Imagen</th>
-                <th>Código</th>
-                <th>Producto</th>
-                <th>Categoría</th>
-                <th>Cantidad</th>
-                <th>Precio venta</th>
-                <th>Estado stock</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-              </tr>
-            </thead>
-
-            <tbody id="tablaProductos">
-              <tr>
-                <td colspan="9" class="empty-table">
-                  Cargando productos...
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="stock-counter">
+          <span id="contadorProductos">0</span>
+          <small>productos</small>
         </div>
+      </div>
 
-      </section>
+      <!-- Filtros -->
+      <div class="filters-box stock-filters-horizontal">
+        <input
+          type="text"
+          id="filtroTexto"
+          placeholder="Buscar por nombre, código, categoría, proveedor o descripción..."
+        />
+
+        <select id="filtroStock">
+          <option value="todos">Todos los stocks</option>
+          <option value="bajo">Stock bajo</option>
+          <option value="disponible">Disponibles</option>
+          <option value="agotado">Agotados</option>
+        </select>
+
+        <select id="filtroEstado">
+          <option value="todos">Todos los estados</option>
+          <option value="activo">Activos</option>
+          <option value="inactivo">Inactivos</option>
+        </select>
+
+        <button type="button" class="btn-secondary" onclick="aplicarFiltros()">
+          Filtrar
+        </button>
+
+        <button type="button" class="btn-clear-small" onclick="limpiarFiltros()">
+          Limpiar
+        </button>
+      </div>
+
+      <!-- Tabla -->
+      <div class="table-container stock-table-horizontal">
+        <table class="inventory-table">
+          <thead>
+            <tr>
+              <th>Imagen</th>
+              <th>Código</th>
+              <th>Producto</th>
+              <th>Categoría</th>
+              <th>Cantidad</th>
+              <th>Precio venta</th>
+              <th>Estado stock</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody id="tablaProductos">
+            <tr>
+              <td colspan="9" class="empty-table">
+                Cargando productos...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
     </section>
 
